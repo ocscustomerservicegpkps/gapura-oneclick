@@ -25,6 +25,10 @@ const isProduction = process.env.NODE_ENV !== "development";
 
 const outfile = resolve(projectRoot, "public/sw.js");
 
+// Cache-busting revision for the precached offline page (commit SHA on Vercel,
+// timestamp elsewhere).
+const precacheRevision = process.env.VERCEL_GIT_COMMIT_SHA || String(Date.now());
+
 // Ensure public directory exists
 if (!existsSync(resolve(projectRoot, "public"))) {
   mkdirSync(resolve(projectRoot, "public"), { recursive: true });
@@ -47,6 +51,13 @@ async function main() {
       legalComments: "none",
       define: {
         "process.env.NODE_ENV": JSON.stringify(isProduction ? "production" : "development"),
+        // app/sw.ts sets precacheOptions.navigateFallback = "/offline". Serwist
+        // throws `non-precached-url` while the worker is being evaluated if
+        // that URL is not in the precache list, and this esbuild path (unlike
+        // the @serwist/next webpack plugin) injects no manifest. Without this
+        // the worker never registers. The revision changes per build so the
+        // cached offline page is refreshed on each deploy.
+        "self.__SW_MANIFEST": JSON.stringify([{ url: "/offline", revision: precacheRevision }]),
       },
       alias: {
         "@": resolve(projectRoot, "."),

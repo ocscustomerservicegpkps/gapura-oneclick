@@ -2,6 +2,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, JetBrains_Mono, Fraunces, Bricolage_Grotesque, Hanken_Grotesk } from 'next/font/google';
 import { MotionConfig } from 'framer-motion';
+import PublicPwaMount from '@/components/PublicPwaMount';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -134,6 +135,7 @@ export default function RootLayout({
                 <MotionConfig reducedMotion="user">
                     {children}
                 </MotionConfig>
+                <PublicPwaMount />
             </body>
         </html>
     );

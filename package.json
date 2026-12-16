@@ -6,7 +6,7 @@
     "check:node": "node scripts/check-node-version.js",
     "dev": "npm run check:node && cross-env NODE_OPTIONS=--max-old-space-size=4096 next dev",
     "build:sw": "node scripts/build-sw.mjs",
-    "build": "npm run check:node && cross-env NODE_OPTIONS=--max-old-space-size=4096 next build",
+    "build": "npm run check:node && npm run build:sw && cross-env NODE_OPTIONS=--max-old-space-size=4096 next build",
     "build:audit": "NEXT_DIST_DIR=.next-audit npm run build",
     "start": "npm run check:node && next start",
     "start:audit": "NEXT_DIST_DIR=.next-audit npm run check:node && next start",
